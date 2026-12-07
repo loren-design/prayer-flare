@@ -332,8 +332,7 @@
         var SUPABASE_URL = 'https://mkfkbllsrwnbkdmezaxy.supabase.co';
         var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1rZmtibGxzcnduYmtkbWV6YXh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE5NzMxNzUsImV4cCI6MjA3NzU0OTE3NX0.vw0Dr7gg1xmf_NUuOvIvNE3f5nibRwZvX9XfLw4Thc8';
 
-        // Backup video if the auto-feed can't load. The page normally shows
-        // the NEWEST video on the channel (see netlify/functions/latest-video.js).
+        // YouTube Video ID - Loren's Prayer Flare welcome video
         var YOUTUBE_VIDEO_ID = 'phghUms7soA';
 
         // Yuma County ZIP codes
@@ -534,15 +533,12 @@
         // LOAD VIDEO
         // ============================================
         function showVideo(id) {
-            videoFrame.src = 'https://www.youtube.com/embed/' + id + '?rel=0&autoplay=1&mute=0';
+            videoFrame.src = 'https://www.youtube.com/embed/' + id + '?rel=0';
             videoFrame.style.display = 'block';
             videoPlaceholder.style.display = 'none';
         }
         function loadVideo() {
-            fetch('/.netlify/functions/latest-video')
-                .then(function(r) { return r.ok ? r.json() : null; })
-                .then(function(d) { showVideo(d && d.videoId ? d.videoId : YOUTUBE_VIDEO_ID); })
-                .catch(function() { showVideo(YOUTUBE_VIDEO_ID); });
+            showVideo(YOUTUBE_VIDEO_ID);
         }
 
         // ============================================
