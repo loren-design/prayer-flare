@@ -103,6 +103,12 @@
         .zip-popup-error { margin: 8px 0 0; }
         .zip-none { display: none; font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-top: 12px; }
         #zipCheck .zip-popup-message { text-align: center; }
+        .local-jump { margin: -8px 0 22px; text-align: left; }
+        .local-jump-pin { font-size: 22px; }
+        .local-jump-text { display: flex; flex-direction: column; line-height: 1.25; }
+        .local-jump-title { font-size: 16px; font-weight: 700; color: var(--gold); }
+        .local-jump-sub { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
+        .local-jump-arrow { margin-left: auto; font-size: 20px; color: var(--gold); }
         .sub-note { font-size: 12px; color: var(--text-secondary); margin: -4px 0 20px; }
 
         /* Hotlines */
@@ -249,6 +255,8 @@
                     <h2 class="prayer-title">YOUR FLARE IS UP</h2>
                     <p class="prayer-subtitle">People are praying for you right now. Pray along with this one 👇</p>
                 </div>
+
+                <a href="#zipCheck" class="cta-btn secondary local-jump" id="localJump"><span class="local-jump-pin">📍</span><span class="local-jump-text"><span class="local-jump-title">Local prayer partners</span><span class="local-jump-sub">Tap here to see who's near you</span></span><span class="local-jump-arrow">↓</span></a>
 
                 <!-- Video Section -->
                 <div class="video-container" id="videoContainer">
@@ -586,6 +594,12 @@
         // OPTIONAL ZIP CHECK (on the thank-you screen)
         // Looks up local help right here on the page. Nothing is saved.
         // ============================================
+        document.getElementById('localJump').onclick = function(e) {
+            e.preventDefault();
+            zipCheck.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function() { zipInput.focus({ preventScroll: true }); }, 450);
+        };
+
         zipCheckBtn.onclick = function() {
             var z = zipInput.value;
             zipNone.style.display = 'none';
