@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0f">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <title>Prayer Flare - You Don't Have To Fight This Alone</title>
@@ -95,6 +95,15 @@
         .zip-popup-hint { font-size: 12px; color: var(--teal); margin-bottom: 20px; }
         .zip-popup-btn { width: 100%; background: linear-gradient(135deg, var(--flare-orange) 0%, var(--flare-red) 100%); color: white; border: none; padding: 18px; border-radius: 14px; font-size: 18px; font-weight: 700; cursor: pointer; }
         .zip-popup-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .zip-popup-error { font-size: 13px; color: #fca5a5; min-height: 18px; margin: -8px 0 12px; }
+        .form-msg { font-size: 14px; color: #fca5a5; text-align: center; min-height: 20px; margin: -10px 0 10px; }
+        .zip-row { display: flex; gap: 10px; }
+        .zip-row .zip-popup-input { margin-bottom: 0; flex: 1; min-width: 0; }
+        .zip-check-btn { background: var(--gold); color: #2a1e00; border: none; border-radius: 12px; padding: 0 18px; font-size: 16px; font-weight: 700; cursor: pointer; }
+        .zip-popup-error { margin: 8px 0 0; }
+        .zip-none { display: none; font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-top: 12px; }
+        #zipCheck .zip-popup-message { text-align: center; }
+        .sub-note { font-size: 12px; color: var(--text-secondary); margin: -4px 0 20px; }
 
         /* Hotlines */
         .hotlines { margin-top: 30px; padding: 20px; background: var(--bg-card); border-radius: 12px; }
@@ -217,16 +226,17 @@
                     <p class="form-subtitle">WHAT'S HAPPENING RIGHT NOW?</p>
                 </div>
                 <div class="category-grid">
-                    <button class="category-btn" data-category="anxiety"><div class="category-icon">😰</div><div class="category-label">Anxiety / Panic</div></button>
-                    <button class="category-btn" data-category="temptation"><div class="category-icon">🎯</div><div class="category-label">Temptation</div></button>
-                    <button class="category-btn" data-category="addiction"><div class="category-icon">⛓️</div><div class="category-label">Addiction Craving</div></button>
-                    <button class="category-btn" data-category="depression"><div class="category-icon">🌑</div><div class="category-label">Depression / Giving Up</div></button>
+                    <button type="button" class="category-btn" data-category="anxiety"><div class="category-icon">😰</div><div class="category-label">Anxiety / Panic</div></button>
+                    <button type="button" class="category-btn" data-category="temptation"><div class="category-icon">🎯</div><div class="category-label">Temptation</div></button>
+                    <button type="button" class="category-btn" data-category="addiction"><div class="category-icon">⛓️</div><div class="category-label">Addiction Craving</div></button>
+                    <button type="button" class="category-btn" data-category="depression"><div class="category-icon">🌑</div><div class="category-label">Depression / Giving Up</div></button>
                     <button class="category-btn full-width" data-category="other"><div class="category-icon">🙏</div><div class="category-label">Other / Just Need Prayer</div></button>
                 </div>
+                <p class="form-msg" id="formMsg" role="alert"></p>
                 <div class="hotlines">
                     <div class="hotlines-title">⚡ EMERGENCY HOTLINES</div>
                     <div class="hotline-item"><span class="hotline-name">Suicide & Crisis Lifeline</span><a href="tel:988" class="hotline-link">📞 988</a></div>
-                    <div class="hotline-item"><span class="hotline-name">Crisis Text Line</span><a href="sms:741741&body=HELLO" class="hotline-link">💬 741741</a></div>
+                    <div class="hotline-item"><span class="hotline-name">Crisis Text Line</span><a href="sms:741741?&body=HOME" class="hotline-link">💬 741741</a></div>
                 </div>
             </div>
         </div>
@@ -236,6 +246,8 @@
             <div class="prayer-content">
                 <div class="prayer-header">
                     <div class="form-icon">🔥</div>
+                    <h2 class="prayer-title">YOUR FLARE IS UP</h2>
+                    <p class="prayer-subtitle">People are praying for you right now. Pray along with this one 👇</p>
                 </div>
 
                 <!-- Video Section -->
@@ -251,7 +263,19 @@
                 <!-- CTA Buttons - Right under video -->
                 <div class="cta-buttons">
                     <a href="hotlines.html" class="cta-btn primary"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.5 3 3.9 3.4 3.5 4 3.5H7.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1z"/></svg>24/7 Live Prayer Hotlines</a>
-                    <a href="https://www.youtube.com/@KnowGodBetterMinistries/community" class="cta-btn youtube" target="_blank"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>YouTube Prayer Community</a>
+                    <a href="https://www.youtube.com/@KnowGodBetterMinistries/community" class="cta-btn youtube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>YouTube Prayer Community — monitored every day</a>
+                </div>
+
+                <!-- Optional ZIP check (after the flare is already sent) -->
+                <div class="local-resources" id="zipCheck">
+                    <div class="local-title">📍 WANT HELP CLOSE TO HOME?</div>
+                    <p class="zip-popup-message">Add your ZIP and we'll check for local people and places that can help. <strong>Optional.</strong> Still 100% anonymous.</p>
+                    <div class="zip-row">
+                        <input type="text" class="zip-popup-input" id="zipInput" placeholder="ZIP" maxlength="5" inputmode="numeric" autocomplete="off" aria-label="ZIP code">
+                        <button type="button" class="zip-check-btn" id="zipCheckBtn">CHECK</button>
+                    </div>
+                    <p class="zip-popup-error" id="zipError"></p>
+                    <p class="zip-none" id="zipNone">No local partner in your area yet, but your flare is still up and people are praying for you. The 24/7 prayer lines above are one tap away.</p>
                 </div>
 
                 <!-- Local Resource: The Healing House of Yuma -->
@@ -273,13 +297,13 @@
                     <span class="scripture-ref" id="scriptureRef">— 1 Peter 5:7</span>
                 </div>
 
-                <a href="#" class="home-link" id="backToHomeFromPrayer">← Back to Home</a>
-
                 <div class="hotlines">
-                    <div class="hotlines-title">⚡ EMERGENCY HOTLINES</div>
-                    <div class="hotline-item"><span class="hotline-name">Suicide & Crisis Lifeline</span><a href="tel:988" class="hotline-link">📞 988</a></div>
-                    <div class="hotline-item"><span class="hotline-name">Crisis Text Line</span><a href="sms:741741&body=HELLO" class="hotline-link">💬 741741</a></div>
+                    <div class="hotlines-title">⚡ IN DANGER RIGHT NOW?</div>
+                    <div class="hotline-item"><span class="hotline-name">Call or text</span><a href="tel:988" class="hotline-link">📞 988</a></div>
+                    <div class="hotline-item"><span class="hotline-name">Crisis Text Line</span><a href="sms:741741?&body=HOME" class="hotline-link">💬 741741</a></div>
                 </div>
+
+                <a href="#" class="home-link" id="backToHomeFromPrayer">← Back to Home</a>
             </div>
         </div>
 
@@ -299,31 +323,17 @@
             </div>
         </div>
 
-        <!-- ZIP Code Popup -->
-        <div class="zip-popup" id="zipPopup">
-            <div class="zip-popup-content">
-                <div class="zip-popup-title">ALMOST THERE</div>
-                <p class="zip-popup-message">
-                    <strong>100% anonymous.</strong> We're locating prayer partners near you. Enter any ZIP — or make one up. We have partners nationwide.
-                </p>
-                <input type="text" class="zip-popup-input" id="zipInput" placeholder="ZIP" maxlength="5" inputmode="numeric">
-                <p class="zip-popup-hint">🔒 No personal info. Ever.</p>
-                <button class="zip-popup-btn" id="sendFlareBtn" disabled>🔥 SEND FLARE 🔥</button>
-            </div>
-        </div>
-
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         // ============================================
         // SUPABASE CONFIG - UPDATED
         // ============================================
         var SUPABASE_URL = 'https://mkfkbllsrwnbkdmezaxy.supabase.co';
         var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1rZmtibGxzcnduYmtkbWV6YXh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE5NzMxNzUsImV4cCI6MjA3NzU0OTE3NX0.vw0Dr7gg1xmf_NUuOvIvNE3f5nibRwZvX9XfLw4Thc8';
-        var supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // YouTube Video ID - Loren's Prayer Flare welcome video
+        // Backup video if the auto-feed can't load. The page normally shows
+        // the NEWEST video on the channel (see netlify/functions/latest-video.js).
         var YOUTUBE_VIDEO_ID = 'phghUms7soA';
 
         // Yuma County ZIP codes
@@ -336,7 +346,6 @@
         // ============================================
         var selectedCategory = null;
         var selectedPhrasing = null;
-        var userZip = '';
 
         // ============================================
         // DOM ELEMENTS
@@ -349,9 +358,11 @@
         var backToHomeFromPrayer = document.getElementById('backToHomeFromPrayer');
         var categoryBtns = document.querySelectorAll('.category-btn');
         var zipInput = document.getElementById('zipInput');
-        var sendFlareBtn = document.getElementById('sendFlareBtn');
         var loadingOverlay = document.getElementById('loadingOverlay');
-        var zipPopup = document.getElementById('zipPopup');
+        var formMsg = document.getElementById('formMsg');
+        var zipCheckBtn = document.getElementById('zipCheckBtn');
+        var zipNone = document.getElementById('zipNone');
+        var zipCheck = document.getElementById('zipCheck');
         var phrasingPopup = document.getElementById('phrasingPopup');
         var phrasingOptions = document.getElementById('phrasingOptions');
         var phrasingSkip = document.getElementById('phrasingSkip');
@@ -429,7 +440,7 @@
             btn.onclick = function() {
                 selectedPhrasing = text;
                 phrasingPopup.classList.remove('active');
-                openZipPopup();
+                sendFlare();
             };
             return btn;
         }
@@ -456,17 +467,10 @@
             phrasingPopup.classList.add('active');
         }
 
-        function openZipPopup() {
-            zipPopup.classList.add('active');
-            zipInput.value = '';
-            sendFlareBtn.disabled = true;
-            setTimeout(function() { zipInput.focus(); }, 100);
-        }
-
         phrasingSkip.onclick = function() {
             selectedPhrasing = null;
             phrasingPopup.classList.remove('active');
-            openZipPopup();
+            sendFlare();
         };
         phrasingPopup.onclick = function(e) { if (e.target === phrasingPopup) { phrasingPopup.classList.remove('active'); } };
 
@@ -483,19 +487,20 @@
             };
         }
 
-        zipPopup.onclick = function(e) { if (e.target === zipPopup) { zipPopup.classList.remove('active'); } };
-        zipInput.oninput = function() { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 5); sendFlareBtn.disabled = this.value.length !== 5; };
+        var zipError = document.getElementById('zipError');
+        zipInput.oninput = function() { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 5); zipError.textContent = ''; };
 
         function resetForm() {
             selectedCategory = null;
             selectedPhrasing = null;
-            userZip = '';
             for (var i = 0; i < categoryBtns.length; i++) { categoryBtns[i].classList.remove('selected'); }
             zipInput.value = '';
-            sendFlareBtn.disabled = true;
-            zipPopup.classList.remove('active');
+            zipError.textContent = '';
+            formMsg.textContent = '';
+            zipNone.style.display = 'none';
+            zipCheck.style.display = 'block';
+            localResources.style.display = 'none';
             phrasingPopup.classList.remove('active');
-            if (typeof helpPopup !== 'undefined' && helpPopup) { helpPopup.classList.remove('active'); }
         }
 
         // ============================================
@@ -528,58 +533,71 @@
         // ============================================
         // LOAD VIDEO
         // ============================================
+        function showVideo(id) {
+            videoFrame.src = 'https://www.youtube.com/embed/' + id + '?rel=0&autoplay=1&mute=0';
+            videoFrame.style.display = 'block';
+            videoPlaceholder.style.display = 'none';
+        }
         function loadVideo() {
-            if (YOUTUBE_VIDEO_ID && YOUTUBE_VIDEO_ID !== 'YOUR_VIDEO_ID_HERE') {
-                videoFrame.src = 'https://www.youtube.com/embed/' + YOUTUBE_VIDEO_ID + '?rel=0';
-                videoFrame.style.display = 'block';
-                videoPlaceholder.style.display = 'none';
-            }
+            fetch('/.netlify/functions/latest-video')
+                .then(function(r) { return r.ok ? r.json() : null; })
+                .then(function(d) { showVideo(d && d.videoId ? d.videoId : YOUTUBE_VIDEO_ID); })
+                .catch(function() { showVideo(YOUTUBE_VIDEO_ID); });
         }
 
         // ============================================
         // SUBMIT FLARE
         // ============================================
-        sendFlareBtn.onclick = function() {
-            if (!canSubmit()) { 
-                alert('Please wait a moment before sending another flare.');
-                zipPopup.classList.remove('active'); 
-                return; 
+        var sending = false;
+        function sendFlare() {
+            if (!selectedCategory || sending) return;
+            formMsg.textContent = '';
+            if (!canSubmit()) {
+                formMsg.textContent = 'Your last flare just went up. People are already praying. Give it a minute.';
+                return;
             }
-            if (!selectedCategory || zipInput.value.length !== 5) return;
-
-            userZip = zipInput.value;
-            zipPopup.classList.remove('active');
+            sending = true;
             loadingOverlay.classList.add('active');
 
-            supabaseClient.from('Prayer Flares').insert([{ 
-                category: selectedCategory, 
-                zip_code: userZip,
-                phrasing: selectedPhrasing
-            }])
-            .then(function(result) {
-                if (result.error) throw result.error;
-                try { fetch('https://mkfkbllsrwnbkdmezaxy.supabase.co/functions/v1/notify',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({type:'flare',category:selectedCategory,zip_code:userZip})}); } catch(e){}
+            fetch(SUPABASE_URL + '/rest/v1/Prayer%20Flares', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'Prefer': 'return=minimal' },
+                body: JSON.stringify({ category: selectedCategory, zip_code: null, phrasing: selectedPhrasing })
+            })
+            .then(function(res) {
+                if (!res.ok) throw new Error('save failed ' + res.status);
+                try { fetch(SUPABASE_URL + '/functions/v1/notify',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({type:'flare',category:selectedCategory,zip_code:null})}); } catch(e){}
                 localStorage.setItem('pf_last_submit', Date.now().toString());
-                
-                // Update scripture
+
                 var s = scriptures[selectedCategory] || scriptures.other;
                 document.getElementById('scriptureText').textContent = s.text;
                 document.getElementById('scriptureRef').textContent = '— ' + s.ref;
-                
-                // Show the local Healing House resource only for local ZIPs
-                localResources.style.display = isYumaCounty(userZip) ? 'block' : 'none';
 
-                // Load video
                 loadVideo();
-
+                sending = false;
                 loadingOverlay.classList.remove('active');
                 showScreen(prayerScreen);
             })
             .catch(function(err) {
                 console.error('Error:', err);
+                sending = false;
                 loadingOverlay.classList.remove('active');
-                alert('Something went wrong. Please try again.');
+                formMsg.textContent = 'Something hiccuped and your flare didn\'t send. Tap your choice again — or call/text 988 if you need help now.';
             });
+        }
+
+        // ============================================
+        // OPTIONAL ZIP CHECK (on the thank-you screen)
+        // Looks up local help right here on the page. Nothing is saved.
+        // ============================================
+        zipCheckBtn.onclick = function() {
+            var z = zipInput.value;
+            zipNone.style.display = 'none';
+            localResources.style.display = 'none';
+            if (z.length !== 5) { zipError.textContent = 'Enter 5 numbers to check.'; return; }
+            zipError.textContent = '';
+            if (isYumaCounty(z)) { localResources.style.display = 'block'; }
+            else { zipNone.style.display = 'block'; }
         };
 
         // ============================================
