@@ -103,12 +103,28 @@
         .zip-popup-error { margin: 8px 0 0; }
         .zip-none { display: none; font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-top: 12px; }
         #zipCheck .zip-popup-message { text-align: center; }
-        .local-jump { margin: -8px 0 22px; text-align: left; }
-        .local-jump-pin { font-size: 22px; }
-        .local-jump-text { display: flex; flex-direction: column; line-height: 1.25; }
-        .local-jump-title { font-size: 16px; font-weight: 700; color: var(--gold); }
-        .local-jump-sub { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
-        .local-jump-arrow { margin-left: auto; font-size: 20px; color: var(--gold); }
+        .prayer-header.tight { margin-bottom: 16px; }
+        .prayer-header.tight .form-icon { font-size: 32px; margin-bottom: 6px; }
+        .prayer-header.tight .prayer-subtitle { margin-top: 6px; }
+        .video-container { margin-bottom: 14px; }
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .action-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; min-height: 112px; padding: 16px 10px; border-radius: 18px; text-decoration: none; transition: transform .15s ease; }
+        .action-btn:active { transform: scale(0.97); }
+        .action-icon { font-size: 30px; line-height: 1; margin-bottom: 4px; }
+        .action-title { font-size: 16px; font-weight: 700; letter-spacing: .3px; }
+        .action-sub { font-size: 12px; font-weight: 500; opacity: .85; }
+        .action-btn.local { background: linear-gradient(135deg, rgba(255,215,0,0.18), rgba(255,107,53,0.10)); border: 1.5px solid var(--gold); color: var(--gold); }
+        .action-btn.local .action-sub { color: var(--text-primary); }
+        .action-btn.hotline { background: linear-gradient(135deg, var(--flare-orange) 0%, var(--flare-red) 100%); color: #fff; box-shadow: 0 8px 24px rgba(255,107,53,0.3); }
+        .action-btn.youtube { background: rgba(20, 184, 166, 0.12); border: 1.5px solid rgba(20, 184, 166, 0.6); color: #5eead4; }
+        .action-btn.wide { grid-column: span 2; flex-direction: row; justify-content: flex-start; min-height: 76px; padding: 14px 20px; gap: 14px; text-align: left; }
+        .action-btn.wide .action-icon { margin-bottom: 0; }
+        .action-icon.play { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(20,184,166,0.2); color: #5eead4; }
+        .action-wide-text { display: flex; flex-direction: column; gap: 2px; }
+        .action-btn.youtube .action-sub { color: var(--text-primary); }
+        .zip-drop { display: none; margin-top: -10px; }
+        .zip-drop.open { display: block; }
+        .action-btn.local.on { background: rgba(255,215,0,0.22); }
         .sub-note { font-size: 12px; color: var(--text-secondary); margin: -4px 0 20px; }
 
         /* Hotlines */
@@ -250,13 +266,12 @@
         <!-- Prayer Confirmation Screen -->
         <div id="prayerScreen" class="screen">
             <div class="prayer-content">
-                <div class="prayer-header">
+                <div class="prayer-header tight">
                     <div class="form-icon">🔥</div>
                     <h2 class="prayer-title">YOUR FLARE IS UP</h2>
                     <p class="prayer-subtitle">People are praying for you right now. Pray along with this one 👇</p>
                 </div>
 
-                <a href="#zipCheck" class="cta-btn secondary local-jump" id="localJump"><span class="local-jump-pin">📍</span><span class="local-jump-text"><span class="local-jump-title">Local prayer partners</span><span class="local-jump-sub">Tap here to see who's near you</span></span><span class="local-jump-arrow">↓</span></a>
 
                 <!-- Video Section -->
                 <div class="video-container" id="videoContainer">
@@ -268,16 +283,27 @@
                     <iframe id="videoFrame" style="display:none;" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
 
-                <!-- CTA Buttons - Right under video -->
-                <div class="cta-buttons">
-                    <a href="hotlines.html" class="cta-btn primary"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.5 3 3.9 3.4 3.5 4 3.5H7.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1z"/></svg>24/7 Live Prayer Hotlines</a>
-                    <a href="https://www.youtube.com/@KnowGodBetterMinistries/community" class="cta-btn youtube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>YouTube Prayer Community — monitored every day</a>
+                <!-- Action buttons - right under video -->
+                <div class="action-grid">
+                    <a href="#zipCheck" class="action-btn local" id="localJump">
+                        <span class="action-icon">📍</span>
+                        <span class="action-title">Local Prayer Partners</span>
+                        <span class="action-sub">See who's near you</span>
+                    </a>
+                    <a href="hotlines.html" class="action-btn hotline">
+                        <span class="action-icon">📞</span>
+                        <span class="action-title">24/7 Hotline</span>
+                        <span class="action-sub">Pray with someone now</span>
+                    </a>
+                    <a href="https://www.youtube.com/@KnowGodBetterMinistries/community" class="action-btn youtube wide" target="_blank" rel="noopener">
+                        <span class="action-icon play"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+                        <span class="action-wide-text"><span class="action-title">YouTube Prayer Community</span><span class="action-sub">Monitored every day</span></span>
+                    </a>
                 </div>
 
                 <!-- Optional ZIP check (after the flare is already sent) -->
-                <div class="local-resources" id="zipCheck">
-                    <div class="local-title">📍 WANT HELP CLOSE TO HOME?</div>
-                    <p class="zip-popup-message">Add your ZIP and we'll check for local people and places that can help. <strong>Optional.</strong> Still 100% anonymous.</p>
+                <div class="local-resources zip-drop" id="zipCheck">
+                    <p class="zip-popup-message">Enter your ZIP to see local prayer partners and places that can help. <strong>Optional.</strong> Still 100% anonymous.</p>
                     <div class="zip-row">
                         <input type="text" class="zip-popup-input" id="zipInput" placeholder="ZIP" maxlength="5" inputmode="numeric" autocomplete="off" aria-label="ZIP code">
                         <button type="button" class="zip-check-btn" id="zipCheckBtn">CHECK</button>
@@ -505,7 +531,8 @@
             zipError.textContent = '';
             formMsg.textContent = '';
             zipNone.style.display = 'none';
-            zipCheck.style.display = 'block';
+            zipCheck.classList.remove('open');
+            localJump.classList.remove('on');
             localResources.style.display = 'none';
             phrasingPopup.classList.remove('active');
         }
@@ -594,10 +621,12 @@
         // OPTIONAL ZIP CHECK (on the thank-you screen)
         // Looks up local help right here on the page. Nothing is saved.
         // ============================================
-        document.getElementById('localJump').onclick = function(e) {
+        var localJump = document.getElementById('localJump');
+        localJump.onclick = function(e) {
             e.preventDefault();
-            zipCheck.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            setTimeout(function() { zipInput.focus({ preventScroll: true }); }, 450);
+            var open = zipCheck.classList.toggle('open');
+            localJump.classList.toggle('on', open);
+            if (open) { setTimeout(function() { zipInput.focus(); }, 50); }
         };
 
         zipCheckBtn.onclick = function() {
