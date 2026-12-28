@@ -65,6 +65,7 @@
         .category-btn:hover { border-color: rgba(255, 215, 0, 0.5); background: rgba(255, 215, 0, 0.05); }
         .category-btn.selected { border-color: var(--gold); background: rgba(255, 215, 0, 0.15); }
         .category-btn.full-width { grid-column: span 2; }
+        .door-sub { font-size: 13px; color: #c4c4cc; margin-top: 4px; }
         .category-icon { font-size: 28px; margin-bottom: 8px; }
         .category-label { font-size: 14px; font-weight: 600; color: var(--text-primary); }
 
@@ -258,6 +259,8 @@
                     <button type="button" class="category-btn" data-category="temptation"><div class="category-icon">🎯</div><div class="category-label">Temptation</div></button>
                     <button type="button" class="category-btn" data-category="addiction"><div class="category-icon">⛓️</div><div class="category-label">Addiction Craving</div></button>
                     <button type="button" class="category-btn" data-category="depression"><div class="category-icon">🌑</div><div class="category-label">Depression / Giving Up</div></button>
+                    <button type="button" class="category-btn full-width door-btn" data-door="1"><div class="category-label">Someone is hurting me</div><div class="door-sub">Or scaring, controlling, or threatening me</div></button>
+                    <button type="button" class="category-btn full-width door-btn" data-door="2"><div class="category-label">I can't let work find out</div><div class="door-sub">Military, police, corrections, fire, EMS, dispatch, and their families</div></button>
                     <button class="category-btn full-width" data-category="other"><div class="category-icon">🙏</div><div class="category-label">Other / Just Need Prayer</div></button>
                 </div>
                 <p class="form-msg" id="formMsg" role="alert"></p>
@@ -276,7 +279,7 @@
                 <div class="prayer-header tight">
                     <div class="form-icon">🔥</div>
                     <h2 class="prayer-title">YOUR FLARE IS UP</h2>
-                    <p class="prayer-subtitle">People are praying for you right now. Pray along with this one 👇</p>
+                    <p class="prayer-subtitle">Our prayer team gets a message that someone needs prayer. Pray along with this one 👇</p>
                 </div>
 
 
@@ -319,7 +322,7 @@
                         <svg class="hh-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         <span class="hh-tag">Local</span>
                     </a>
-                    <p class="zip-none" id="zipNone">No local partner in your area yet, but your flare is still up and people are praying for you. Tap <strong>24/7 Hotline</strong> to pray with someone right now.</p>
+                    <p class="zip-none" id="zipNone">No local partner in your area yet, but your flare is still up. Tap <strong>24/7 Hotline</strong> to pray with someone right now.</p>
                     <button type="button" class="zip-again" id="zipAgain">Try a different ZIP</button>
                 </div>
 
@@ -397,7 +400,10 @@
         var startBtn = document.getElementById('startBtn');
         var backToHome = document.getElementById('backToHome');
         var backToHomeFromPrayer = document.getElementById('backToHomeFromPrayer');
-        var categoryBtns = document.querySelectorAll('.category-btn');
+        var categoryBtns = document.querySelectorAll('.category-btn[data-category]');
+        document.querySelectorAll('.door-btn').forEach(function(b) {
+            b.onclick = function() { try { sessionStorage.setItem('s', b.dataset.door); } catch (e) {} location.replace('/more'); };
+        });
         var zipInput = document.getElementById('zipInput');
         var loadingOverlay = document.getElementById('loadingOverlay');
         var formMsg = document.getElementById('formMsg');
@@ -613,7 +619,7 @@
             if (!selectedCategory || sending) return;
             formMsg.textContent = '';
             if (!canSubmit()) {
-                formMsg.textContent = 'Your last flare just went up. People are already praying. Give it a minute.';
+                formMsg.textContent = 'Your last flare just went up. Give it a minute before you send another.';
                 return;
             }
             sending = true;
